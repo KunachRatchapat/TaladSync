@@ -71,6 +71,9 @@ func main() {
 	stallUC := usecase.NewStallUsecase(stallRepo)
 	stallHandler := handler.NewStallHandler(stallUC)
 
+	shopUC := usecase.NewShopUsecase(userRepo, stallRepo)
+	shopHandler := handler.NewShopHandler(shopUC)
+
 	app := fiber.New()
 	app.Use(recover.New())
 	app.Use(logger.New())
@@ -97,6 +100,9 @@ func main() {
 	protected.Get("/me", authHandler.Me)
 
 	api.Get("/zones", authMW, stallHandler.ListZones)
+
+	api.Get("/me/shop", authMW, middleware.RequireRoles(domain.RoleWalkin, domain.RoleRegular), shopHandler.Get)
+	api.Put("/me/shop", authMW, middleware.RequireRoles(domain.RoleWalkin, domain.RoleRegular), shopHandler.Update)
 
 	api.Get("/stalls/available", authMW, middleware.RequireRoles(domain.RoleWalkin), bookingHandler.ListAvailable)
 	api.Get("/bookings/mine", authMW, middleware.RequireRoles(domain.RoleWalkin), bookingHandler.GetMine)
