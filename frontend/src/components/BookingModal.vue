@@ -5,6 +5,7 @@ import { mdiCheckCircleOutline } from '@mdi/js'
 
 import BaseButton from './BaseButton.vue'
 import { useBooking } from '@/composables/useBooking'
+import { useAuthStore } from '@/stores/auth'
 import type { AvailableStall } from '@/types'
 
 const props = defineProps<{
@@ -17,6 +18,7 @@ const emit = defineEmits<{
   (e: 'booked'): void
 }>()
 
+const auth = useAuthStore()
 const shopName = ref('')
 const productType = ref('')
 
@@ -26,13 +28,13 @@ const canSubmit = computed(
   () => shopName.value.trim() !== '' && productType.value.trim() !== '' && !submitting.value,
 )
 
-// เปิด modal ใหม่ทุกครั้งที่เลือกแผง = ล้างฟอร์ม
+// เปิด modal ใหม่ทุกครั้งที่เลือกแผง = เริ่มฟอร์มจากข้อมูลร้านค้าที่บันทึกไว้
 watch(
   () => props.item,
   (item) => {
     if (item) {
-      shopName.value = ''
-      productType.value = ''
+      shopName.value = auth.user?.shopName ?? ''
+      productType.value = auth.user?.productType ?? ''
       reset()
     }
   },

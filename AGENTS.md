@@ -55,7 +55,11 @@
 | `api/shop.ts` 🆕 | `PRODUCT_TYPES` (ผัก ผลไม้ ของกินเล่น อาหารสด ของหวาน) · `fetchZones` · `saveShopProfile` → `PUT /api/me/shop` |
 | backend `GET /api/zones` 🆕 | `repository/stall.go` → `usecase/stall.go` → `handler/stall.go` · SELECT DISTINCT zone · ต้อง login (ทุก role) |
 
-- **🔴 ค้าง:** ยังไม่ได้ตัดสินใจว่าจะเก็บข้อมูลร้านที่ไหน (คอลัมน์ใน `users` vs ตาราง `shop_profiles`) → `PUT /api/me/shop` ยังไม่มี กดบันทึกจะได้ "บันทึกไม่สำเร็จ"
+- **เก็บใน `users`** (คอลัมน์ `shop_name`, `zone`, `product_type`, `line_id`) · `GET`/`PUT /api/me/shop` (WALKIN + REGULAR) — `handler/shop.go` → `usecase/shop.go` → `repository/user.go UpdateShopProfile`
+  - handler: trim · ชื่อร้าน/ชื่อผู้ค้า ≤100 · โซน/ประเภท ≤50 · เบอร์ `^0\d{9}$` · LINE ID ไม่บังคับ ≤50 → ผิด = 400 `invalid request`
+  - usecase: ประเภทต้องอยู่ใน `domain.ProductTypes` → 400 `invalid product type` · โซนต้องมีใน `stalls` → 400 `invalid zone`
+  - ชื่อผู้ค้า/เบอร์ในฟอร์มเขียนทับ `users.name` / `users.phone`
+- **frontend ต่อครบแล้ว:** ฟอร์มโหลดค่าเดิม (`fetchShopProfile` + `fetchZones` คู่กันด้วย `Promise.all`) · บันทึกแล้ว `auth.refreshUser()` · การ์ดหน้าแรกใช้ ชื่อร้านที่จอง → `user.shopName` → `user.name` · `BookingModal` เริ่มฟอร์มจาก `user.shopName` / `user.productType` (แก้ได้)
 - LINE ID ในฟอร์ม ≠ `users.line_user_id` (อันนั้นคือรหัส LINE login) → ต้องคอลัมน์ใหม่
 - ตกลงไว้แล้ว: ข้อมูลร้านจะใช้กับการ์ดหน้าแรก + เติมฟอร์มจองให้อัตโนมัติ
 

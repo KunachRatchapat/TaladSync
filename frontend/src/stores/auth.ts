@@ -40,6 +40,10 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  async function refreshUser(): Promise<void> {
+    user.value = await fetchMe()
+  }
+
   function logout() {
     token.value = null
     role.value = null
@@ -47,5 +51,5 @@ export const useAuthStore = defineStore('auth', () => {
     clearStoredAuth()
   }
 
-  return { token, role, user, loading, error, ensureRole, logout }
+  return { token, role, user, loading, error, ensureRole, refreshUser, logout }
 })
