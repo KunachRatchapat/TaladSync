@@ -75,7 +75,7 @@
 
 1. **Vitest test ตัวแรก** — frontend ยังไม่มี test (ปิดจุดอ่อนตอนสัมภาษณ์ + อยู่ใน roadmap)
 2. ~~**BOOK audit**~~ — **DONE**: จองสำเร็จเขียน `audit_logs` action `BOOK` แล้ว (ครบทั้ง BOOK/LEAVE/CHECKIN/NOSHOW)
-3. **CI/CD** — GitHub Actions รัน `go test` + `npm run type-check` ทุก push
+3. **CI/CD** — CI: เขียนแล้ว `.github/workflows/ci.yml` (`go test` + `npm run type-check` ตอนเปิด PR เข้า `main` และตอน push `main`) · CD: ยังไม่ทำ (รอข้อ 4)
 4. **Deploy จริง** — Railway/Render → มี URL ใส่ resume
 5. ใช้ design guidance ใน `frontend/SKILL.md` ตอนสร้าง UI ใหม่
 
