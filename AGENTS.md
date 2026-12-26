@@ -73,9 +73,9 @@
 
 ### Next session — ทำได้เลย (ไม่ต้องรอดีไซน์)
 
-1. **Vitest test ตัวแรก** — frontend ยังไม่มี test (ปิดจุดอ่อนตอนสัมภาษณ์ + อยู่ใน roadmap)
+1. ~~**Vitest test ตัวแรก**~~ — **DONE** (branch `test/vitest-setup`): `npm test` = `vitest run` · `stores/auth.test.ts` เทส `ensureRole` 3 เคส (ไม่มี token / role เดิม / role อื่น) โดย mock `api/auth` + `api/client` · ยังไม่มี jsdom / `@vue/test-utils` — ลงตอนเริ่มเทส component
 2. ~~**BOOK audit**~~ — **DONE**: จองสำเร็จเขียน `audit_logs` action `BOOK` แล้ว (ครบทั้ง BOOK/LEAVE/CHECKIN/NOSHOW)
-3. **CI/CD** — CI: เขียนแล้ว `.github/workflows/ci.yml` (`go test` + `npm run type-check` ตอนเปิด PR เข้า `main` และตอน push `main`) · CD: ยังไม่ทำ (รอข้อ 4)
+3. **CI/CD** — CI: เขียนแล้ว `.github/workflows/ci.yml` (`go test` + `npm run type-check` + `npm test` ตอนเปิด PR เข้า `main` และตอน push `main`) · CD: ยังไม่ทำ (รอข้อ 4)
 4. **Deploy จริง** — Railway/Render → มี URL ใส่ resume
 5. ใช้ design guidance ใน `frontend/SKILL.md` ตอนสร้าง UI ใหม่
 
