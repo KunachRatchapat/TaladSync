@@ -26,7 +26,9 @@ const auth = useAuthStore()
 const myBooking = ref<AvailableStall | null>(null)
 const { state, stalls, load } = useAvailableStalls()
 
-const shopName = computed(() => myBooking.value?.shopName || auth.user?.name || '')
+const shopName = computed(
+  () => myBooking.value?.shopName || auth.user?.shopName || auth.user?.name || '',
+)
 const loading = computed(() => auth.loading || state.value === 'loading')
 
 const menu = computed(() => {

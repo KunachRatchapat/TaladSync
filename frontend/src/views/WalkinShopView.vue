@@ -8,7 +8,7 @@ import FormInput from '@/components/FormInput.vue'
 import FormSelect from '@/components/FormSelect.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import StateBlock from '@/components/StateBlock.vue'
-import { PRODUCT_TYPES, fetchZones, saveShopProfile } from '@/api/shop'
+import { PRODUCT_TYPES, fetchShopProfile, fetchZones, saveShopProfile } from '@/api/shop'
 import { useAuthStore } from '@/stores/auth'
 import type { ShopProfileForm } from '@/types'
 
@@ -48,12 +48,12 @@ async function load() {
   } catch {
     return
   }
-  form.ownerName = auth.user?.name ?? ''
-  form.phone = auth.user?.phone ?? ''
   try {
-    zones.value = await fetchZones()
+    const [zoneList, profile] = await Promise.all([fetchZones(), fetchShopProfile()])
+    zones.value = zoneList
+    Object.assign(form, profile)
   } catch {
-    errorMessage.value = 'โหลดรายการโซนไม่สำเร็จ ลองใหม่อีกครั้ง'
+    errorMessage.value = 'โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง'
   }
 }
 
@@ -67,6 +67,7 @@ async function onSubmit() {
       ownerName: form.ownerName.trim(),
       lineId: form.lineId.trim(),
     })
+    await auth.refreshUser()
     router.push({ name: 'walkin' })
   } catch {
     errorMessage.value = 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'

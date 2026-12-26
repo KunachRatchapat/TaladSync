@@ -16,6 +16,8 @@ type errMapping struct {
 
 var errMappings = []errMapping{
 	{domain.ErrInvalidRole, fiber.StatusBadRequest, "invalid role"},
+	{domain.ErrInvalidZone, fiber.StatusBadRequest, "invalid zone"},
+	{domain.ErrInvalidProductType, fiber.StatusBadRequest, "invalid product type"},
 	{domain.ErrUserNotFound, fiber.StatusNotFound, "user not found"},
 	{domain.ErrBookingNotFound, fiber.StatusNotFound, "booking not found"},
 	{domain.ErrForbidden, fiber.StatusForbidden, "forbidden"},

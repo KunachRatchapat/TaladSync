@@ -6,15 +6,17 @@ import (
 )
 
 var (
-	ErrStallNotAvailable         = errors.New("stall is not available")
-	ErrAlreadyHasStall           = errors.New("vendor already booked today")
-	ErrBookingNotFound           = errors.New("booking not found")
-	ErrInvalidRole               = errors.New("invalid role")
-	ErrForbidden                 = errors.New("forbidden")
-	ErrUserNotFound              = errors.New("user not found")
-	ErrLeaveNotAllowed           = errors.New("leave not allowed for this stall")
-	ErrNotOwnStall               = errors.New("not your stall")
-	ErrInvalidAttendanceTarget   = errors.New("attendance not allowed for this booking")
+	ErrStallNotAvailable       = errors.New("stall is not available")
+	ErrAlreadyHasStall         = errors.New("vendor already booked today")
+	ErrBookingNotFound         = errors.New("booking not found")
+	ErrInvalidRole             = errors.New("invalid role")
+	ErrForbidden               = errors.New("forbidden")
+	ErrUserNotFound            = errors.New("user not found")
+	ErrLeaveNotAllowed         = errors.New("leave not allowed for this stall")
+	ErrNotOwnStall             = errors.New("not your stall")
+	ErrInvalidAttendanceTarget = errors.New("attendance not allowed for this booking")
+	ErrInvalidZone             = errors.New("invalid zone")
+	ErrInvalidProductType      = errors.New("invalid product type")
 )
 
 type BookStallInput struct {
@@ -42,6 +44,15 @@ type SetAttendanceInput struct {
 	StaffID    uint
 	Attendance AttendanceStatus
 	CheckedAt  time.Time
+}
+
+type ShopProfile struct {
+	ShopName    string `json:"shopName"`
+	Zone        string `json:"zone"`
+	ProductType string `json:"productType"`
+	OwnerName   string `json:"ownerName"`
+	Phone       string `json:"phone"`
+	LineID      string `json:"lineId"`
 }
 
 type AttendanceSummary struct {

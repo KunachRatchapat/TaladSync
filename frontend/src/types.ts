@@ -7,6 +7,10 @@ export interface User {
   name: string
   phone: string
   role: Role
+  shopName: string
+  zone: string
+  productType: string
+  lineId: string
 }
 
 export type BookingStatus = 'EXPECTED' | 'AVAILABLE' | 'BOOKED' | 'ABSENT'

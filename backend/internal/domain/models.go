@@ -34,6 +34,8 @@ const (
 	AuditNoshow  = "NOSHOW"
 )
 
+var ProductTypes = []string{"ผัก", "ผลไม้", "ของกินเล่น", "อาหารสด", "ของหวาน"}
+
 type User struct {
 	ID          uint      `gorm:"primaryKey" json:"id"`
 	NationalID  string    `gorm:"uniqueIndex;size:13" json:"-"`

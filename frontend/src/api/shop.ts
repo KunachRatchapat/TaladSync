@@ -8,6 +8,11 @@ export async function fetchZones(): Promise<string[]> {
   return data.zones
 }
 
+export async function fetchShopProfile(): Promise<ShopProfileForm> {
+  const data = await apiFetch<{ shop: ShopProfileForm }>('/api/me/shop', { auth: true })
+  return data.shop
+}
+
 export async function saveShopProfile(form: ShopProfileForm): Promise<void> {
   await apiFetch<unknown>('/api/me/shop', {
     method: 'PUT',
